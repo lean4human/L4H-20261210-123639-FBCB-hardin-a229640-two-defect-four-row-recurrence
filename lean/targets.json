@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123639-FBCB-hardin-a229640-two-defect-four-row-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the arrays with $4$ rows and $n$ columns and entries in $\\{0,1,2\\}$ subject to the following rules. Join $(r,c)$ in column $c$ to $(s,c+1)$ in the next column whenever both sites lie in the array and $|r-s|\\le 1$. These are the horizontal bonds and the two diagonal directions. Exactly two bonds must have equal entries at their endpoints. In a row-major scan, from left to right within each row and from top to bottom across rows, an entry $b$ may occur only if every colour less than $b$ has already appeared. Does the empirical recurrence in OEIS A229640 hold for every integer $n\\ge 22$, with all arithmetic in the recurrence taken over the integers?\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1) + 21a(n-2) - 270a(n-3) \\\\\n&- 357a(n-4) + 2967a(n-5) + 4906a(n-6) \\\\\n&- 10083a(n-7) - 18957a(n-8) + 15750a(n-9) \\\\\n&+ 31293a(n-10) - 13335a(n-11) - 23929a(n-12) \\\\\n&+ 6426a(n-13) + 7824a(n-14) - 1336a(n-15) \\\\\n&- 1152a(n-16) + 96a(n-17) + 64a(n-18)\n\\end{aligned}\n$$",
+          "title": "Hardin’s empirical recurrence for four-row three-colourings with two defects (OEIS A229640)",
+          "value": "The recurrence determines every subsequent exact count from the preceding 18 counts starting at $n=22$, even as the number of possible arrays grows exponentially."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $4\\times n$ 数组的数量，数组元素取自 $\\{0,1,2\\}$。当 $(r,c)$ 与下一列的 $(s,c+1)$ 均在数组内且 $|r-s|\\le 1$ 时，将这两个位置连成一条边。这些边是水平边和两个方向的斜边。恰有两条边的两端取值相同。按从上到下逐行、每行从左到右的顺序扫描数组。遇到颜色 $b$ 时，所有小于 $b$ 的颜色都必须已经出现。OEIS A229640 中给出的下列经验递推，是否对每个整数 $n\\ge 22$ 都成立？递推中的运算在整数中进行。\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1) + 21a(n-2) - 270a(n-3) \\\\\n&- 357a(n-4) + 2967a(n-5) + 4906a(n-6) \\\\\n&- 10083a(n-7) - 18957a(n-8) + 15750a(n-9) \\\\\n&+ 31293a(n-10) - 13335a(n-11) - 23929a(n-12) \\\\\n&+ 6426a(n-13) + 7824a(n-14) - 1336a(n-15) \\\\\n&- 1152a(n-16) + 96a(n-17) + 64a(n-18)\n\\end{aligned}\n$$",
+          "title": "Hardin 的四行条带双缺陷三着色经验递推（OEIS A229640）",
+          "value": "从 $n=22$ 起，这条递推仅用前 18 项便可求出每一项的精确计数，而直接枚举的候选数组数随列数指数增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229640, FORMULA, the line beginning “Empirical: a(n) = 9*a(n-1)” and ending “for n > 21.” NAME defines the arrays and colour order, OFFSET starts the index at 1, and AUTHOR credits R. H. Hardin (27 September 2013).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited on OEIS A229640, which labels the recurrence empirical. The TrureTuring team proved the full all-index recurrence for the same canonical arrays in D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P4a/HardinA229640Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
+        "sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228"
+      },
+      "state": "preparing",
+      "target_digest": "fb94cffdda3eda0340405a6a2074e0d23d9967b675033a30ef81daa1d9ef286c"
+    }
+  }
 }
