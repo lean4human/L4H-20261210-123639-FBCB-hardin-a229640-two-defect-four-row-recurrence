@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 there are four sites in a single column. The filter applies even when there are no eligible bonds.",
+      "clause": "array-domain",
+      "conclusion": "Finset.univ followed by filter and card yields the number of literal arrays satisfying the two filters.",
+      "definitions": "Fin 4 × Fin n is the ordered row and column coordinate type and Fin 3 gives exactly the labels 0, 1 and 2.",
+      "dependencies": "The grid is finite and the count uses its full function space, finite set filtering and natural-number cardinality.",
+      "hypotheses": "The alphabet is a set of allowed entries. Row-major normalization and the exact defect count are the two filters.",
+      "nonvacuity": "The finite domain has arrays at every positive width. For n at least 2 the bottom-left corner construction also gives an accepted array.",
+      "quantifiers": "The count ranges over every function on the four-row finite grid at each positive source width n.",
+      "scope_and_credit": "OEIS A229640 NAME at line 131 supplies the four-row grid and alphabet. The count preserves their coordinate order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "End columns have no wraparound bond and an outer row has one diagonal neighbour in each adjacent column.",
+      "clause": "open-hda-bonds",
+      "conclusion": "A four-row column interface has four horizontal and six diagonal bonds, each encountered once from its left column.",
+      "definitions": "The symmetric inequalities describe |r-s| ≤ 1. The left row coordinate is from the current column and the right row coordinate is from the next.",
+      "dependencies": "The ordered column list in the count supplies the input to defects. Its recursion ends at the last column.",
+      "hypotheses": "Fin 4 enforces the row bounds, the finite list enforces the column bounds, and the within-column bond set is empty.",
+      "nonvacuity": "At n = 2 the only column interface contains ten bonds. Every width n ≥ 2 has at least one interface.",
+      "quantifiers": "For each adjacent column pair and each in-bounds pair of row positions, the defining inequalities determine whether one bond is present.",
+      "scope_and_credit": "The NAME field supplies the horizontal, diagonal and antidiagonal directions. The fixed archive specifies open boundaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or one defect and budgets above two all fail the equality. At one column the defect count is zero.",
+      "clause": "exact-two-defects",
+      "conclusion": "The count filter enforces the exact budget in conjunction with the independent canonical-colour condition.",
+      "definitions": "bondDefects counts equal-colour endpoint pairs and defects sums those cardinalities over consecutive columns.",
+      "dependencies": "The empty within-column set contributes zero, so every summand of the defect count comes from one adjacent column pair.",
+      "hypotheses": "The natural-number defect count must equal 2. Both orientations of diagonal bonds belong to the eligible bond set.",
+      "nonvacuity": "For n ≥ 2, alternate labels 0 and 1 by column and change the bottom-left site to 1. Its two outgoing bonds are exactly the defects.",
+      "quantifiers": "For every array, inspect every eligible bond and count the bonds whose two endpoint entries coincide.",
+      "scope_and_credit": "The exact budget echoes Hardin's 'exactly two mistakes' wording in OEIS A229640 NAME and is part of the fixed theorem's count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first site of a nonempty accepted array has label 0. First use of label 2 requires preceding occurrences of both lower labels.",
+      "clause": "row-major-introduction",
+      "conclusion": "The first occurrences form an initial sequence of the ordered labels. The rule permits arrays using only an initial subset.",
+      "definitions": "Canonical uses strict comparisons of both labels and sites. The lifted product-index order is the row-major rank r*n+c.",
+      "dependencies": "The lifted order via finProdFinEquiv gives the rank used by Canonical and the conjunction applies it to the original array function.",
+      "hypotheses": "Sites are compared in their original row and column coordinates, independently of the column-list order used for bonds.",
+      "nonvacuity": "In the alternating-column construction the first row is unchanged, so it introduces 0 then 1 before the altered bottom-left site.",
+      "quantifiers": "At every site and for every lower label b, an earlier site carrying b must exist.",
+      "scope_and_credit": "Hardin's NAME specifies row-major 0..2 colour introduction. The fixed archive explains why it stays in original coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the grid has a single column and no bonds. The frozen recurrence never calls the extension at width 0.",
+      "clause": "source-offset",
+      "conclusion": "Every term asserted by wishpool_target_prop lies within the source sequence, since the smallest lagged width is t + 4.",
+      "definitions": "The Lean count takes a natural column count as its argument. Its ambient total definition leaves all positive-width values unchanged.",
+      "dependencies": "The offset is read from the first component of OEIS OFFSET 1,2. The fixed width expression allows direct comparison to it.",
+      "hypotheses": "The offset is a sequence convention and does not require a separate recurrence test at width 1 or a restriction on the Lean natural parameter.",
+      "nonvacuity": "At t = 0 the recurrence starts at width 22 and the smallest referenced width is 4, both within the source indexing.",
+      "quantifiers": "The source indexes the sequence at the positive column counts beginning at 1. The assertion itself quantifies only widths at least 22.",
+      "scope_and_credit": "The source convention is recorded in the frozen assumptions. The arithmetic identity retains the separate start in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case is t = 0, yielding n = 22. No case below that width is asserted.",
+      "clause": "universal-index-range",
+      "conclusion": "The proposition affirms the stated equality at every width of the range. The interrogative display asks whether this positive proposition holds.",
+      "definitions": "The current width is t + 22. The preceding terms decrease one width at a time through t + 4.",
+      "dependencies": "The width reindexing is bijective on the asserted range and the pinned theorem result has the same shifted parameter.",
+      "hypotheses": "The lower bound n ≥ 22 is equivalent to the OEIS text n > 21 on integers. The target imposes no other restriction on t.",
+      "nonvacuity": "The parameter range includes t = 0 and all larger natural numbers. There are no extra existence conditions on the equality.",
+      "quantifiers": "Every natural t occurs in Target. Each integer n ≥ 22 corresponds to the unique t = n − 22 and conversely.",
+      "scope_and_credit": "OEIS gives the empirical threshold in FORMULA. TrureTuring result proves the full registered range under the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the identity relates a(22) to a(21) through a(4). In particular the integer negative terms retain their signs.",
+      "clause": "signed-order-18-recurrence",
+      "conclusion": "The first coefficient is +9 at lag 1, the last is +64 at lag 18, and all intermediate signs, coefficients and lags agree term by term.",
+      "definitions": "The left count is cast to Int. The equality fixes integer multiplication, addition and subtraction throughout the right-hand side.",
+      "dependencies": "The recurrence uses HardinA229640.count and integer arithmetic. The cited declaration result has the same equation after the count identification.",
+      "hypotheses": "Every right-hand argument is the natural width t + 22 − k for k from 1 to 18, written with a positive offset to avoid truncation.",
+      "nonvacuity": "This is an equality of concrete finite counts for each t. The beginning case already involves defined source indices.",
+      "quantifiers": "For each t : ℕ the same signed 18-term identity must hold for the canonical array counts.",
+      "scope_and_credit": "The order-18 identity is the empirical line of OEIS FORMULA. The fixed TrureTuring declaration supplies the separate affirmative proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "764d536a0b9ef1b26e62aad5c3aabdc204b7e95c25089e8ea160bd39d5b6d7a6",
+  "repository": "lean4human/L4H-20261210-123639-FBCB-hardin-a229640-two-defect-four-row-recurrence",
+  "reviewer_operation": "site-review-t_AoIPjeScSrtJ3HALGRaYnGeMXesfEHOWVqFedcyU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS NAME and OFFSET match the frozen literal four-row array domain, open HDA adjacency, exact budget, row-major order and origin of the index. FORMULA contains one empirical recurrence. The two decoded languages and Target agree on the full signed equation and all n at least 22. The fixed TrureTuring Lean declaration resolves the same universally quantified proposition. Related OEIS entries have separate source coordinates.",
+  "source_digest": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228",
+  "target_id": "proposition"
+}

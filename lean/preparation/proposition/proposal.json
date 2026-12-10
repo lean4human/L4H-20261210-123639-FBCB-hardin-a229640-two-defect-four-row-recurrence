@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the arrays with $4$ rows and $n$ columns and entries in $\\{0,1,2\\}$ subject to the following rules.",
+      "id": "array-domain",
+      "lean_fragment": "def HardinA229640.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229640.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    HardinA229640.defects HardinA229640.within HardinA229640.between (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(r,c)$ in column $c$ to $(s,c+1)$ in the next column whenever both sites lie in the array and $|r-s|\\le 1$. These are the horizontal bonds and the two diagonal directions.",
+      "id": "open-hda-bonds",
+      "lean_fragment": "/-- An array is swept by columns, with bonds only between consecutive columns. -/\ndef HardinA229640.within : Finset (Fin 4 × Fin 4) := ∅\n\ndef HardinA229640.between : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.filter fun e => e.1.val ≤ e.2.val + 1 ∧ e.2.val ≤ e.1.val + 1\n\nabbrev HardinA229640.Column (q k : ℕ) := Fin k → Fin q\n\ndef HardinA229640.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k)) (r t : HardinA229640.Column q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229640.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : HardinA229640.Column q k → List (HardinA229640.Column q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229640.bondDefects V r t + HardinA229640.bondDefects H t t + HardinA229640.tailDefects H V t ts\n\ndef HardinA229640.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : List (HardinA229640.Column q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229640.bondDefects H r r + HardinA229640.tailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly two bonds must have equal entries at their endpoints.",
+      "id": "exact-two-defects",
+      "lean_fragment": "def HardinA229640.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k)) (r t : HardinA229640.Column q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229640.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : HardinA229640.Column q k → List (HardinA229640.Column q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229640.bondDefects V r t + HardinA229640.bondDefects H t t + HardinA229640.tailDefects H V t ts\n\ndef HardinA229640.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : List (HardinA229640.Column q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229640.bondDefects H r r + HardinA229640.tailDefects H V r rs\n\n/-- Every smaller colour must already occur at an earlier site. -/\ndef HardinA229640.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count the literal arrays with two equal-colour bonds using row-major order. -/\ndef HardinA229640.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229640.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    HardinA229640.defects HardinA229640.within HardinA229640.between (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a row-major scan, from left to right within each row and from top to bottom across rows, an entry $b$ may occur only if every colour less than $b$ has already appeared.",
+      "id": "row-major-introduction",
+      "lean_fragment": "/-- Every smaller colour must already occur at an earlier site. -/\ndef HardinA229640.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count the literal arrays with two equal-colour bonds using row-major order. -/\ndef HardinA229640.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229640.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    HardinA229640.defects HardinA229640.within HardinA229640.between (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strip has open boundaries. The count starts at $n=1$, and the recurrence is asserted for $n\\ge 22$.",
+      "id": "source-offset",
+      "lean_fragment": "def HardinA229640.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229640.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    HardinA229640.defects HardinA229640.within HardinA229640.between (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The empirical recurrence of OEIS A229640 at every index at least 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229640.count (t + 22) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence in OEIS A229640 hold for every integer $n\\ge 22$, with all arithmetic in the recurrence taken over the integers?",
+      "id": "universal-index-range",
+      "lean_fragment": "/-- The empirical recurrence of OEIS A229640 at every index at least 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229640.count (t + 22) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&9a(n-1) + 21a(n-2) - 270a(n-3) \\\\\n&- 357a(n-4) + 2967a(n-5) + 4906a(n-6) \\\\\n&- 10083a(n-7) - 18957a(n-8) + 15750a(n-9) \\\\\n&+ 31293a(n-10) - 13335a(n-11) - 23929a(n-12) \\\\\n&+ 6426a(n-13) + 7824a(n-14) - 1336a(n-15) \\\\\n&- 1152a(n-16) + 96a(n-17) + 64a(n-18)\n\\end{aligned}\n$$",
+      "id": "signed-order-18-recurrence",
+      "lean_fragment": "  ∀ t : ℕ,\n    (HardinA229640.count (t + 22) : ℤ) =\n      9 * HardinA229640.count (t + 21) + 21 * HardinA229640.count (t + 20) - 270 * HardinA229640.count (t + 19)\n      - 357 * HardinA229640.count (t + 18) + 2967 * HardinA229640.count (t + 17) + 4906 * HardinA229640.count (t + 16)\n      - 10083 * HardinA229640.count (t + 15) - 18957 * HardinA229640.count (t + 14) + 15750 * HardinA229640.count (t + 13)\n      + 31293 * HardinA229640.count (t + 12) - 13335 * HardinA229640.count (t + 11) - 23929 * HardinA229640.count (t + 10)\n      + 6426 * HardinA229640.count (t + 9) + 7824 * HardinA229640.count (t + 8) - 1336 * HardinA229640.count (t + 7)\n      - 1152 * HardinA229640.count (t + 6) + 96 * HardinA229640.count (t + 5) + 64 * HardinA229640.count (t + 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the literal exact-two-defect array count and asks for the signed integer recurrence at every index at least 22. The citation proof identifies that count with the fixed TrureTuring definition and applies its universal theorem.",
+      "credit": "OEIS A229640 credits R. H. Hardin and dates the entry 27 September 2013. The FORMULA field labels the recurrence empirical. The full result for the registered range is credited separately to the TrureTuring declaration at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "OEIS gives an empirical order-18 recurrence for a finite-strip exact count. The identity would determine each term from index 22 onward using the preceding 18 counts.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the arrays with $4$ rows and $n$ columns and entries in $\\{0,1,2\\}$ subject to the following rules. Join $(r,c)$ in column $c$ to $(s,c+1)$ in the next column whenever both sites lie in the array and $|r-s|\\le 1$. These are the horizontal bonds and the two diagonal directions. Exactly two bonds must have equal entries at their endpoints. In a row-major scan, from left to right within each row and from top to bottom across rows, an entry $b$ may occur only if every colour less than $b$ has already appeared. Does the empirical recurrence in OEIS A229640 hold for every integer $n\\ge 22$, with all arithmetic in the recurrence taken over the integers?\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1) + 21a(n-2) - 270a(n-3) \\\\\n&- 357a(n-4) + 2967a(n-5) + 4906a(n-6) \\\\\n&- 10083a(n-7) - 18957a(n-8) + 15750a(n-9) \\\\\n&+ 31293a(n-10) - 13335a(n-11) - 23929a(n-12) \\\\\n&+ 6426a(n-13) + 7824a(n-14) - 1336a(n-15) \\\\\n&- 1152a(n-16) + 96a(n-17) + 64a(n-18)\n\\end{aligned}\n$$",
+      "title": "Hardin’s empirical recurrence for four-row three-colourings with two defects (OEIS A229640)"
+    },
+    "zh": {
+      "contribution": "冻结命题按行优先规则逐一计数恰有两个缺陷的数组，并断言从第 22 项起的整数递推。引用证明将该计数与固定的 TrureTuring 定义对齐，再应用其全称定理。",
+      "credit": "OEIS A229640 署名 R. H. Hardin，条目日期为 2013 年 9 月 27 日。FORMULA 栏将递推标为经验公式。适用于整个登记范围的证明归于 TrureTuring 固定声明 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "OEIS 给出了有限条带精确计数的十八阶经验递推。如果等式成立，从第 22 项起可用前十八项计算每一项。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $4\\times n$ 数组的数量，数组元素取自 $\\{0,1,2\\}$。当 $(r,c)$ 与下一列的 $(s,c+1)$ 均在数组内且 $|r-s|\\le 1$ 时，将这两个位置连成一条边。这些边是水平边和两个方向的斜边。恰有两条边的两端取值相同。按从上到下逐行、每行从左到右的顺序扫描数组。遇到颜色 $b$ 时，所有小于 $b$ 的颜色都必须已经出现。OEIS A229640 中给出的下列经验递推，是否对每个整数 $n\\ge 22$ 都成立？递推中的运算在整数中进行。\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1) + 21a(n-2) - 270a(n-3) \\\\\n&- 357a(n-4) + 2967a(n-5) + 4906a(n-6) \\\\\n&- 10083a(n-7) - 18957a(n-8) + 15750a(n-9) \\\\\n&+ 31293a(n-10) - 13335a(n-11) - 23929a(n-12) \\\\\n&+ 6426a(n-13) + 7824a(n-14) - 1336a(n-15) \\\\\n&- 1152a(n-16) + 96a(n-17) + 64a(n-18)\n\\end{aligned}\n$$",
+      "title": "Hardin 的四行条带双缺陷三着色经验递推（OEIS A229640）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123639-FBCB-hardin-a229640-two-defect-four-row-recurrence",
+  "review_scope": {
+    "boundary_cases": "Width 1 has no bonds and has count zero. The first asserted width is 22 and the last lag there uses width 4. Open boundaries remove vertical and wraparound connections.",
+    "correspondence": {
+      "conclusion": "The full signed equality holds in ℤ at all widths t + 22, with lagged widths t + 21 through t + 4.",
+      "correspondence": "The frozen count implements the source NAME. The change of variables n = t + 22 is exhaustive, and all eighteen signed coefficients and their lag positions match FORMULA.",
+      "definitions": "HardinA229640.count filters the full finite grid function space. The defect statistic counts equal endpoints across horizontal and both diagonal bonds. Canonical enforces row-major colour introduction.",
+      "hypotheses": "The strip has open boundaries and uses labels 0, 1 and 2. The sequence starts at 1. The identity is required for every integer width at least 22.",
+      "reviewer": "site-review-t_AoIPjeScSrtJ3HALGRaYnGeMXesfEHOWVqFedcyU8",
+      "scope": "The obligation covers the fixed four-row two-defect recurrence. Minimal order, other rows or defect budgets and thermodynamic questions fall outside the association of this occurrence and theorem.",
+      "source_statement": "OEIS A229640 NAME, OFFSET 1,2 and the single empirical FORMULA line specify a four-row exact-two-defect three-colour count and its order-18 identity for n > 21."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the count directly. The fixed upstream theorem supplies the proof via equality of the two count filters. Admission and proof checks are handled by the server and topic CI.",
+    "domains": "The input is a function Fin 4 × Fin n → Fin 3. Count values are natural numbers and the recurrence is a signed integer equality.",
+    "nonvacuity": "The t parameter includes zero. For widths at least two, alternating column labels with the bottom-left site flipped gives a canonical array with exactly two equal-colour bonds.",
+    "preparer": "site-publication-bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
+    "reviewer": "site-review-t_AoIPjeScSrtJ3HALGRaYnGeMXesfEHOWVqFedcyU8",
+    "source_sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228",
+    "target_digest": "fb94cffdda3eda0340405a6a2074e0d23d9967b675033a30ef81daa1d9ef286c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229640, FORMULA, the line beginning “Empirical: a(n) = 9*a(n-1)” and ending “for n > 21.” NAME defines the arrays and colour order, OFFSET starts the index at 1, and AUTHOR credits R. H. Hardin (27 September 2013).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on OEIS A229640, which labels the recurrence empirical. The TrureTuring team proved the full all-index recurrence for the same canonical arrays in D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P4a/HardinA229640Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
+    "sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228"
+  },
+  "source_digest": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228",
+  "sources": {
+    "README.md": {
+      "sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An array is swept by columns, with bonds only between consecutive columns. -/\ndef HardinA229640.within : Finset (Fin 4 × Fin 4) := ∅\n\ndef HardinA229640.between : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.filter fun e => e.1.val ≤ e.2.val + 1 ∧ e.2.val ≤ e.1.val + 1\n\nabbrev HardinA229640.Column (q k : ℕ) := Fin k → Fin q\n\ndef HardinA229640.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k)) (r t : HardinA229640.Column q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229640.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : HardinA229640.Column q k → List (HardinA229640.Column q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229640.bondDefects V r t + HardinA229640.bondDefects H t t + HardinA229640.tailDefects H V t ts\n\ndef HardinA229640.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : List (HardinA229640.Column q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229640.bondDefects H r r + HardinA229640.tailDefects H V r rs\n\n/-- Every smaller colour must already occur at an earlier site. -/\ndef HardinA229640.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count the literal arrays with two equal-colour bonds using row-major order. -/\ndef HardinA229640.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229640.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    HardinA229640.defects HardinA229640.within HardinA229640.between (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@HardinA229640.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The empirical recurrence of OEIS A229640 at every index at least 22. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229640.count (t + 22) : ℤ) =\n      9 * HardinA229640.count (t + 21) + 21 * HardinA229640.count (t + 20) - 270 * HardinA229640.count (t + 19)\n      - 357 * HardinA229640.count (t + 18) + 2967 * HardinA229640.count (t + 17) + 4906 * HardinA229640.count (t + 16)\n      - 10083 * HardinA229640.count (t + 15) - 18957 * HardinA229640.count (t + 14) + 15750 * HardinA229640.count (t + 13)\n      + 31293 * HardinA229640.count (t + 12) - 13335 * HardinA229640.count (t + 11) - 23929 * HardinA229640.count (t + 10)\n      + 6426 * HardinA229640.count (t + 9) + 7824 * HardinA229640.count (t + 8) - 1336 * HardinA229640.count (t + 7)\n      - 1152 * HardinA229640.count (t + 6) + 96 * HardinA229640.count (t + 5) + 64 * HardinA229640.count (t + 4)\n",
+    "state": "preparing",
+    "target_digest": "fb94cffdda3eda0340405a6a2074e0d23d9967b675033a30ef81daa1d9ef286c"
+  },
+  "target_id": "proposition"
+}
