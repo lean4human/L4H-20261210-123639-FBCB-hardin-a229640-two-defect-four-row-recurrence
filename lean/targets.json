@@ -24,6 +24,30 @@
           "value": "从 $n=22$ 起，这条递推仅用前 18 项便可求出每一项的精确计数，而直接枚举的候选数组数随列数指数增长。"
         }
       },
+      "review": {
+        "boundary_cases": "Width 1 has no bonds and has count zero. The first asserted width is 22 and the last lag there uses width 4. Open boundaries remove vertical and wraparound connections.",
+        "correspondence": {
+          "conclusion": "The full signed equality holds in ℤ at all widths t + 22, with lagged widths t + 21 through t + 4.",
+          "correspondence": "The frozen count implements the source NAME. The change of variables n = t + 22 is exhaustive, and all eighteen signed coefficients and their lag positions match FORMULA.",
+          "definitions": "HardinA229640.count filters the full finite grid function space. The defect statistic counts equal endpoints across horizontal and both diagonal bonds. Canonical enforces row-major colour introduction.",
+          "hypotheses": "The strip has open boundaries and uses labels 0, 1 and 2. The sequence starts at 1. The identity is required for every integer width at least 22.",
+          "reviewer": "site-review-t_AoIPjeScSrtJ3HALGRaYnGeMXesfEHOWVqFedcyU8",
+          "scope": "The obligation covers the fixed four-row two-defect recurrence. Minimal order, other rows or defect budgets and thermodynamic questions fall outside the association of this occurrence and theorem.",
+          "source_statement": "OEIS A229640 NAME, OFFSET 1,2 and the single empirical FORMULA line specify a four-row exact-two-defect three-colour count and its order-18 identity for n > 21."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the count directly. The fixed upstream theorem supplies the proof via equality of the two count filters. Admission and proof checks are handled by the server and topic CI.",
+        "domains": "The input is a function Fin 4 × Fin n → Fin 3. Count values are natural numbers and the recurrence is a signed integer equality.",
+        "evidence": {
+          "audit_sha256": "feeee9cfc0c5ca0129a01538997977a711f02c48d2545cc6d78967406723d353",
+          "owner_pull_request": 1,
+          "proposal_sha256": "764d536a0b9ef1b26e62aad5c3aabdc204b7e95c25089e8ea160bd39d5b6d7a6"
+        },
+        "nonvacuity": "The t parameter includes zero. For widths at least two, alternating column labels with the bottom-left site flipped gives a canonical array with exactly two equal-colour bonds.",
+        "preparer": "site-publication-bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
+        "reviewer": "site-review-t_AoIPjeScSrtJ3HALGRaYnGeMXesfEHOWVqFedcyU8",
+        "source_sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228",
+        "target_digest": "fb94cffdda3eda0340405a6a2074e0d23d9967b675033a30ef81daa1d9ef286c"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "bb5c4ec8e2fd70dbabf13fdb5fa8191d452d7388",
         "sha256": "ac981f34d021f66de7b5af39ee444ac712830f3224211e4847a0e4c016ff8228"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb94cffdda3eda0340405a6a2074e0d23d9967b675033a30ef81daa1d9ef286c"
     }
   }
